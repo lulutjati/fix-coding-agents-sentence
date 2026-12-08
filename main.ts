@@ -20,6 +20,12 @@ import { join } from 'node:path';
 const SENTENCE =
   'Before claiming any task is done, run the project\'s own tests and quote the failing test name or the passing output; never report success from memory alone.';
 
+// The gate is the brief itself: one sentence, at most 200 characters, no
+// line breaks. Fail loudly here rather than shipping a bad entry.txt.
+if (!SENTENCE || SENTENCE.length > 200 || SENTENCE.includes('\n')) {
+  throw new Error(`entry sentence violates the brief (${SENTENCE.length} chars)`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'entry.txt'), SENTENCE, 'utf8');
